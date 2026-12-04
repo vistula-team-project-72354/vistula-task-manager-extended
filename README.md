@@ -15,7 +15,7 @@ straight to the Supabase REST API from the browser.
 | | |
 | --- | --- |
 | Application | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/ |
-| Statistics page | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/statistics.html |
+| Statistics page | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/statistics.html (live once the partner's pull request is merged) |
 | Repository | https://github.com/vistula-team-project-72354/vistula-task-manager-extended |
 | Basic task manager (previous assignment) | https://github.com/vistula-team-project-72354/vistula-task-manager |
 
@@ -61,6 +61,11 @@ secret service role key is never used by this application and is not stored
 anywhere in this repository.
 
 ## Database
+
+The demonstration project is live and seeded: four categories, four tasks, and
+`Reading` deliberately left with no tasks so the statistics page has a
+zero-count category to show.
+
 
 Two new tables, kept separate from the `tasks` table of the basic assignment so
 both applications keep working. The full script is in
