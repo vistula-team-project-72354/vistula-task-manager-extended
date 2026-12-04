@@ -15,7 +15,7 @@ straight to the Supabase REST API from the browser.
 | | |
 | --- | --- |
 | Application | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/ |
-| Statistics page | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/statistics.html (live once the partner's pull request is merged) |
+| Statistics page | https://vistula-team-project-72354.github.io/vistula-task-manager-extended/statistics.html |
 | Repository | https://github.com/vistula-team-project-72354/vistula-task-manager-extended |
 | Basic task manager (previous assignment) | https://github.com/vistula-team-project-72354/vistula-task-manager |
 
@@ -227,13 +227,21 @@ two repositories.
 
 This assignment is done together with **Rybka Denys, student ID 71661**.
 
+Each of us contributed the statistics page to the other's repository.
+
 | Pull request | Direction | Content | Status |
 | --- | --- | --- | --- |
-| [vistula-team-project-71661/vistula-task-manager-extended#1](https://github.com/vistula-team-project-71661/vistula-task-manager-extended/pull/1) | 72354 → 71661 | `statistics.html` and `statistics.js` for the partner's application | Open, waiting for review |
-| _not opened yet_ | 71661 → 72354 | `statistics.html` and `statistics.js` for this application, showing student ID 71661 | Waiting for the partner |
+| [vistula-team-project-71661/vistula-task-manager-extended#1](https://github.com/vistula-team-project-71661/vistula-task-manager-extended/pull/1) | 72354 → 71661 | `statistics.html` and `statistics.js` for the partner's application, showing student ID 72354 | **Merged** |
+| [vistula-team-project-72354/vistula-task-manager-extended#1](https://github.com/vistula-team-project-72354/vistula-task-manager-extended/pull/1) | 71661 → 72354 | `statistics.html` and `statistics.js` for this application, showing student ID 71661 | **Merged** |
 
-The footer of `index.html` already links to `statistics.html`. The page itself
-is added to this repository by the partner's pull request.
+The incoming pull request was reviewed and tested against this repository's own
+Supabase configuration before it was merged: the page reports the right totals,
+lists `Reading` with a count of zero, and the **Refresh Statistics** button was
+confirmed to re-read the REST API rather than redraw cached numbers.
+
+Both pages read through the shared `TaskData` interface, which is why the same
+page works in either repository against either demonstration database. The
+footer of `index.html` links to `statistics.html`.
 
 ## Running it locally
 
