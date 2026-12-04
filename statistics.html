@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task statistics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="statistics.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="index.html">Task Manager</a></header>
+    <main>
+      <section class="intro">
+        <h1>Task statistics</h1>
+        <p>Contributor student ID <strong>71661</strong></p>
+        <button id="refresh-statistics" class="secondary" type="button">Refresh Statistics</button>
+      </section>
+      <p id="statistics-status" class="notice" role="status">Loading statistics…</p>
+      <section id="statistics-content" class="panel" hidden>
+        <h2>Overview</h2>
+        <dl>
+          <dt>Total tasks</dt><dd id="total-count"></dd>
+          <dt>Completed tasks</dt><dd id="completed-count"></dd>
+          <dt>Incomplete tasks</dt><dd id="incomplete-count"></dd>
+          <dt>Completion percentage</dt><dd id="completion-rate"></dd>
+        </dl>
+        <h2>Tasks by category</h2>
+        <ul id="category-counts"></ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
