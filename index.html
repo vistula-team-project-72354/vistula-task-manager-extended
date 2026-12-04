@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A task and category manager by Kateryna Kalyna, Vistula student 72354.">
+  <title>Task Manager Extended | Kateryna Kalyna</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">&#10003;</span> Task Manager</a>
+      <span class="course">VISTULA &middot; TEAM PROJECT IT</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A LITTLE FOCUS GOES A LONG WAY</p>
+        <h1 id="page-title">Task Manager Extended</h1>
+        <p class="lead">Sort your next steps into categories and see what is already done.</p>
+        <p class="owner">Kateryna Kalyna <span aria-hidden="true">/</span> Student ID <strong id="student-id">72354</strong></p>
+      </section>
+
+      <div id="status-message" class="notice" role="status" aria-live="polite">Connecting to your task list&hellip;</div>
+
+      <div class="workspace">
+        <section class="panel composer" aria-labelledby="form-heading">
+          <p class="eyebrow">ONE STEP AT A TIME</p>
+          <h2 id="form-heading">New task</h2>
+          <p class="muted">Give your next step a name and a category.</p>
+
+          <form id="task-form">
+            <fieldset id="task-fields" disabled>
+              <label for="task-title">Title <span class="required">*</span></label>
+              <input id="task-title" name="title" maxlength="160" required placeholder="What needs to get done?" autocomplete="off">
+
+              <label for="task-description">Description <span class="optional">optional</span></label>
+              <textarea id="task-description" name="description" maxlength="2000" rows="4" placeholder="Add a few useful details&hellip;"></textarea>
+
+              <label for="task-category">Category <span class="required">*</span></label>
+              <select id="task-category" name="category_id" required>
+                <option value="">Loading categories&hellip;</option>
+              </select>
+
+              <div class="form-actions">
+                <button id="task-submit" class="primary" type="submit">Add task <span aria-hidden="true">+</span></button>
+                <button id="cancel-edit" class="secondary" type="button" hidden>Cancel edit</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <form id="category-form" class="category-form">
+            <fieldset id="category-fields" disabled>
+              <label for="category-name">New category <span class="required">*</span></label>
+              <input id="category-name" name="name" maxlength="80" required placeholder="University, Work, Reading&hellip;" autocomplete="off">
+              <button id="category-submit" class="secondary" type="submit">Add category</button>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="tasks-panel" aria-labelledby="list-heading">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow">YOUR NEXT STEPS</p>
+              <h2 id="list-heading">All tasks <span id="task-count" class="count">0</span></h2>
+            </div>
+            <button id="refresh-tasks" class="secondary" type="button">Refresh</button>
+          </div>
+
+          <div class="filters" role="group" aria-label="Task filters">
+            <label for="category-filter">Category
+              <select id="category-filter" disabled>
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label for="status-filter">Status
+              <select id="status-filter" disabled>
+                <option value="">All statuses</option>
+                <option value="false">Incomplete</option>
+                <option value="true">Completed</option>
+              </select>
+            </label>
+            <button id="clear-filters" class="secondary" type="button" hidden>Clear filters</button>
+          </div>
+
+          <p id="task-summary" class="muted">Your tasks will appear here.</p>
+          <div id="task-list" aria-live="polite" aria-busy="true"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">&#10003;</span>
+            <h3>Nothing matches right now.</h3>
+            <p>Add a task, or widen the filters above.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>Small steps. Real progress.</span>
+      <a id="statistics-link" href="statistics.html">Statistics <span aria-hidden="true">&#8599;</span></a>
+    </footer>
+  </div>
+
+  <template id="task-template">
+    <article class="task-item">
+      <div class="task-topline">
+        <span class="task-status"></span>
+        <span class="task-category"></span>
+        <span class="task-number"></span>
+      </div>
+      <h3 class="task-title"></h3>
+      <p class="task-description"></p>
+      <div class="task-actions">
+        <button class="toggle-task" type="button"></button>
+        <button class="edit-task secondary" type="button">Edit</button>
+        <button class="delete-task danger" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <noscript>This application needs JavaScript to load and save tasks.</noscript>
+</body>
+</html>
